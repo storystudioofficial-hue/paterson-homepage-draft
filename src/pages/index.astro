@@ -6,11 +6,11 @@ import Base from '../layouts/Base.astro';
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*', { eager: true });
 const img = (name: string) => images[`../assets/img/${name}`].default;
 
-const title = '일러스트레이터 패프 | 브랜드 일러스트 협업·단체 그림 원데이클래스';
-const description = '일상의 색을 발견하고 가꾸는 일러스트레이터 패프(패터슨 프로젝트). 시즌 굿즈·패키지 일러스트 의뢰와 회사·기관으로 찾아가는 단체 그림 원데이클래스 문의를 받아요.';
-const ogDescription = '일상의 색을 발견하고 가꾸는 사람. 시즌 굿즈·패키지 일러스트와 회사·기관 단체 그림 원데이클래스.';
+const title = '일러스트레이터 패프(패터슨 프로젝트) | 브랜드·패키지 일러스트 & 기업 단체 원데이클래스';
+const description = '일상의 색을 발견하고 가꾸는 일러스트레이터 패프(PA.P) 공식 홈페이지예요. 시즌 굿즈·패키지·캘린더 브랜드 일러스트 의뢰와 기업·기관으로 찾아가는 출장 단체 그림 원데이클래스 문의를 받아요.';
+const ogDescription = '일상의 색을 발견하고 가꾸는 사람, 일러스트레이터 패프. 시즌 굿즈·패키지·캘린더 일러스트 협업과 기업·기관 출장 단체 그림 원데이클래스 안내.';
 
-// 블로그: 빌드할 때 네이버 블로그 RSS에서 최신 3편을 읽는다. 실패하면 아래 기본 글을 보여 준다.
+// 블로그: 빌드할 때 네이버 블로그 RSS에서 최신 3편을 읽는다(무료 배경화면 배포 글은 뺀다). 실패하면 아래 기본 글을 보여 준다.
 const FALLBACK_POSTS = [
   { url: 'https://blog.naver.com/paterson_project/224419876677', date: '2026.09.23', title: '오늘은 무얼 그릴까? 일상 속 오브제 \'컵\' 그리기', category: '일상드로잉' },
   { url: 'https://blog.naver.com/paterson_project/224415781347', date: '2026.09.18', title: '일러스트 색 조합, 낮과 저녁 그림으로 보는 배경색 고르기', category: '일상드로잉' },
@@ -26,7 +26,8 @@ async function latestPosts(count = 3) {
     const res = await fetch('https://rss.blog.naver.com/paterson_project.xml', { signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(`RSS ${res.status}`);
     const xml = await res.text();
-    const posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, count).map(([, item]) => {
+    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => item).filter((item) => !/배경화면/.test(field(item, 'category')));
+    const posts = items.slice(0, count).map((item) => {
       // pubDate를 한국 시간 날짜(YYYY.MM.DD)로
       const kst = new Date(new Date(field(item, 'pubDate')).getTime() + 9 * 3600 * 1000);
       return {
@@ -47,12 +48,11 @@ const posts = await latestPosts();
 
 // 클래스 FAQ: 화면과 JSON-LD(FAQPage)가 이 목록 하나를 같이 쓴다
 const faqs = [
-  { q: '그림을 한 번도 안 그려 봤어도 괜찮나요?', a: '한 장을 한 번에 그리지 않고 작은 조각으로 나눠 하나씩 완성해요. 어려운 관찰법 대신 \'내 컵은 어떻게 생겼지?\' 같은 질문부터 시작해요.' },
-  { q: '재료는 무엇을 쓰나요?', a: '태블릿 없이 종이 재료로 준비해요. 구체적인 재료는 수업 구성에 맞춰 논의해서 정해요.' },
+  { q: '재료는 무엇을 쓰나요?', a: '태블릿 없이 종이 재료로 준비해요. 세부 재료는 행사 성격과 수업 구성에 맞춰 제안해 드려요.' },
   { q: '누가 진행하나요?', a: '일러스트레이터 패프가 직접 진행해요.' },
-  { q: '몇 명까지, 얼마나 걸리나요?', a: '행사 규모와 일정에 따라 달라요. 예상 인원과 원하시는 시간을 알려 주시면 그에 맞춰 논의해서 정해요.' },
-  { q: '비용은 어떻게 되나요?', a: '인원, 시간, 재료에 따라 달라져요. 문의 내용을 보고 함께 논의해서 정해요.' },
-  { q: '기관 제출 서류도 준비되나요?', a: '기관마다 필요한 서류가 달라요. 문의하실 때 필요한 서류를 알려 주시면 함께 확인하고 논의해서 정해요.' },
+  { q: '몇 명까지, 얼마나 걸리나요?', a: '행사 규모와 일정에 따라 달라요. 예상 인원과 희망 시간을 알려 주시면 알맞은 수업 구성을 안내해 드려요.' },
+  { q: '비용은 어떻게 되나요?', a: '참여 인원, 수업 시간, 재료에 따라 달라져요. 문의 내용을 확인한 뒤 견적을 안내해 드려요.' },
+  { q: '기관 제출 서류도 준비되나요?', a: '기관마다 필요한 서류가 달라요. 필요한 서류 목록을 알려 주시면 준비할 수 있는지 확인해서 안내해 드려요.' },
 ];
 
 const site = Astro.site!.href;
@@ -92,7 +92,7 @@ const jsonLd = {
       '@type': 'Service',
       name: '단체 그림 원데이클래스',
       serviceType: '원데이클래스',
-      description: '회사와 기관의 회의실·강의실로 찾아가는 종이 그림 원데이클래스. 인원·시간·비용은 문의 후 논의해서 정해요.',
+      description: '기업·기관의 회의실·강의실로 찾아가는 출장 단체 그림 원데이클래스. 인원·시간·비용은 문의 내용을 확인한 뒤 안내해 드려요.',
       provider: person,
       areaServed: 'KR',
     },
@@ -115,7 +115,7 @@ const jsonLd = {
     <a class="mark" href="#top"><b>PA.P</b><span>paterson project</span></a>
     <ul class="menu">
       <li><a href="#portfolio">포트폴리오</a></li>
-      <li><a href="#class">단체 클래스</a></li>
+      <li><a href="#class">단체 원데이클래스</a></li>
       <li><a href="#blog">블로그</a></li>
       <li><a class="btn btn-main" href="#contact">문의하기</a></li>
     </ul>
@@ -125,7 +125,22 @@ const jsonLd = {
 <!-- 첫 화면: 패프 포트폴리오 표지처럼 -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="collage" aria-label="패프의 작품 콜라주">
+    <div class="hero-copy" style="margin-top:0">
+      <div>
+        <p class="title">PA.P | 패터슨 프로젝트</p>
+        <h1>일상의 색을 발견하고<br>가꾸는 사람</h1>
+        <div class="what"><span>컬러 팔레트 기획</span><span>패키지 일러스트 디자인</span><span>브랜드 협업</span></div>
+      </div>
+      <div>
+        <p class="lead">일러스트레이터 &amp; 컬러 가드너 패프예요. 브랜드의 계절을 담는 시즌 굿즈·패키지·캘린더 일러스트를 그리고, 회사와 기관으로 찾아가는 출장 단체 그림 원데이클래스를 진행해요.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="mailto:paterson_project@naver.com?subject=%5B%EC%9E%91%EC%97%85%C2%B7%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D">작업·협업 문의하기</a>
+          <a class="btn btn-line" href="#class">단체 원데이클래스 안내</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="collage" aria-label="패프의 작품 콜라주" style="margin-top:48px">
       <figure class="pola c1"><span class="tape top"></span><Image src={img('w-picnic.jpg')} alt="잔디밭에서 강아지와 소풍하는 여성 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px" priority /><figcaption>Picinic With (2026)</figcaption></figure>
       <figure class="pola c2"><span class="tape corner t-green"></span><Image src={img('w-hongkong.jpg')} alt="빨간 2층 트램이 지나가는 홍콩 거리 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px" priority /></figure>
       <figure class="pola c3"><span class="tape top t-yellow" style="--w:80px"></span><Image src={img('season-spring.jpg')} alt="튤립 꽃밭과 나무 아래 토끼 두 마리" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px" priority /></figure>
@@ -141,45 +156,15 @@ const jsonLd = {
       <p class="display" style="--fill:var(--sage);--shade:var(--pink)">PA.P Illustration Portfolio</p>
       <p class="sub">일러스트레이터 패프 포트폴리오</p>
     </div>
-
-    <div class="hero-copy">
-      <div>
-        <h1><span class="title">일러스트레이터 &amp; 컬러 가드너 패프</span>일상의 색을 발견하고<br>가꾸는 사람</h1>
-        <div class="what"><span>컬러 팔레트 기획</span><span>패키지 일러스트 디자인</span><span>브랜드 협업</span></div>
-      </div>
-      <div>
-        <p class="lead">계절 한정 굿즈, 패키지, 시즌 캘린더에 들어갈 그림 의뢰를 받아요. 회사와 기관으로 찾아가는 단체 그림 클래스도 진행하고 있어요.</p>
-        <div class="btns">
-          <a class="btn btn-main" href="mailto:paterson_project@naver.com?subject=%5B%EC%9E%91%EC%97%85%C2%B7%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D">작업·협업 문의하기</a>
-          <a class="btn btn-line" href="#class">단체 그림 클래스 보기</a>
-        </div>
-      </div>
-    </div>
   </div>
 </header>
-
-<!-- 두 입구 -->
-<section style="padding-top:12px">
-  <div class="wrap doors">
-    <a class="door brand scrap" href="#portfolio" style="--r:-1deg">
-      <h2>브랜드 협업</h2>
-      <p>시즌 굿즈·패키지·캘린더 일러스트</p>
-      <div class="dots" aria-hidden="true"><i style="--c:#2a4816"></i><i style="--c:#74964a"></i><i style="--c:#ebe5c7"></i><i style="--c:#e7b625"></i><i style="--c:#c52664"></i></div>
-      <span class="go">포트폴리오 보기</span>
-    </a>
-    <a class="door class scrap" href="#class" style="--r:1deg">
-      <h2>단체 그림 클래스</h2>
-      <p>그림을 처음 그려 보는 분도 한 장을 끝까지 완성하는 종이 그림 원데이클래스예요.</p>
-      <div class="dots" aria-hidden="true"><i style="--c:#162b4e"></i><i style="--c:#3083a8"></i><i style="--c:#accde5"></i><i style="--c:#f2f3f4"></i><i style="--c:#a41c19"></i></div>
-      <span class="go">클래스 안내 보기</span>
-    </a>
-  </div>
-</section>
 
 <!-- 포트폴리오: 패프 포트폴리오의 묶음 방식 -->
 <section id="portfolio" class="paper-stripe torn-top">
   <div class="wrap">
-    <h2 class="display" style="--fill:var(--forest);--shade:var(--marigold)">Portfolio</h2>
+    <p class="display" style="--fill:var(--forest);--shade:var(--marigold)">Portfolio</p>
+    <h2 class="ko">브랜드·시즌 일러스트 포트폴리오</h2>
+    <p class="lead" style="margin-top:8px">작품 아래 색점은 그 그림에 쓴 주요 색 다섯 가지예요.</p>
 
     <div class="group">
       <div class="group-head"><h3 class="display sm" style="--fill:var(--forest);--shade:var(--red)">Color Palette ; Green &amp; Red</h3></div>
@@ -241,7 +226,9 @@ const jsonLd = {
 <!-- 콘셉트 작업 -->
 <section>
   <div class="wrap">
-    <h2 class="display" style="--fill:var(--pink);--shade:var(--berry)">Concept Work</h2>
+    <p class="display" style="--fill:var(--pink);--shade:var(--berry)">Concept Work</p>
+    <h2 class="ko">가상 브랜드 패키지·굿즈 적용 예시 (Concept Work)</h2>
+    <p class="lead" style="margin-top:8px">아래 작업은 브랜드 패키지와 굿즈에 일러스트가 적용된 모습을 보여 드리기 위해 가상 브랜드를 설정해 만든 Concept Work예요.</p>
 
     <div class="case">
       <div class="case-img">
@@ -279,12 +266,12 @@ const jsonLd = {
 <!-- 단체 그림 클래스 -->
 <section id="class" class="class-sec">
   <div class="wrap">
-    <h2 class="display" style="--fill:var(--navy);--shade:var(--pink)">Drawing Class</h2>
-    <p class="ko">회사와 기관으로 찾아가는 단체 그림 원데이클래스</p>
+    <p class="display" style="--fill:var(--navy);--shade:var(--pink)">Drawing Class</p>
+    <h2 class="ko">기업·기관 출장 단체 그림 원데이클래스</h2>
     <div class="sheet">
       <span class="tape l t-yellow"></span><span class="tape r t-blue"></span>
-      <h3>그림을 못 그려도 할 수 있을까요?</h3>
-      <p class="lead" style="margin-top:8px">네. 잘 그린 그림을 뽑는 수업이 아니라, 각자 한 장을 끝까지 완성하는 수업이에요.</p>
+      <h3>그림을 처음 그려 보는 직원도 참여할 수 있을까요?</h3>
+      <p class="lead" style="margin-top:8px">네. 잘 그린 그림을 뽑는 수업이 아니라, 각자 한 장을 끝까지 완성하는 수업이에요. 한 장을 한 번에 그리지 않고 작은 조각으로 나눠 하나씩 완성하고, 어려운 관찰법 대신 '내 컵은 어떻게 생겼지?' 같은 질문부터 시작해요.</p>
 
       <dl class="spec">
         <div><dt>수업 형태</dt><dd>종이 그림 원데이클래스</dd></div>
@@ -294,9 +281,9 @@ const jsonLd = {
       </dl>
 
       <ol class="steps">
-        <li><b>메일로 문의</b>회사·기관명, 예상 인원, 희망 날짜와 장소를 알려 주세요.</li>
-        <li><b>진행 방식과 견적 논의</b>인원과 시간, 장소, 비용을 함께 이야기하며 정해요.</li>
-        <li><b>회의실, 강의실에서 수업</b>정한 날짜에 패프가 찾아가요.</li>
+        <li><b>메일·카카오톡 채널로 문의</b>회사·기관명, 예상 인원, 희망 날짜와 장소를 알려 주세요.</li>
+        <li><b>진행 방식과 견적 안내</b>인원과 시간, 장소, 예산에 맞춰 수업 구성과 견적을 안내해 드려요.</li>
+        <li><b>출장 수업</b>정한 날짜에 회의실이나 강의실로 패프가 직접 찾아가요.</li>
       </ol>
 
       <div class="faq">
@@ -311,7 +298,8 @@ const jsonLd = {
 <!-- 블로그 -->
 <section id="blog">
   <div class="wrap">
-    <h2 class="display sm" style="--fill:var(--forest);--shade:var(--marigold)">Blog</h2>
+    <p class="display sm" style="--fill:var(--forest);--shade:var(--marigold)">Blog</p>
+    <h2 class="ko">패프의 그림 블로그</h2>
     <p class="lead" style="margin-top:10px">그림 이야기와 작업 비하인드를 올려요.</p>
     <div class="posts">
       {posts.map((p) => <a class="post" href={p.url}><time>{p.date}</time><h3>{p.title}</h3><span>{p.category}</span></a>)}
@@ -324,9 +312,11 @@ const jsonLd = {
 <section id="about" style="padding-top:20px">
   <div class="wrap about" style="grid-template-columns:1fr">
     <div>
-      <h2 class="display" style="--fill:var(--marigold);--shade:var(--forest)">About Me</h2>
-      <p class="ko">영화 〈패터슨〉에서 가져온 이름</p>
+      <p class="display" style="--fill:var(--marigold);--shade:var(--forest)">About Me</p>
+      <h2 class="ko">일러스트레이터 패프 소개</h2>
+      <p><b>영화 〈패터슨〉에서 가져온 이름</b></p>
       <p>매일 같은 하루 속에서 작게 빛나는 순간을 많은 사람과 나누고 싶어서 지은 이름이에요.</p>
+      <p>2020년에 패터슨 프로젝트를 시작했어요. 프로크리에이트와 어도비 프레스코로 그리고, 인스타그램과 블로그에 매주 디지털 드로잉과 컬러 팔레트 이야기를 올려요.</p>
       <p class="sign">반복되는 일상 속 빛나는 변주의 순간을 담습니다.</p>
     </div>
   </div>
@@ -337,7 +327,8 @@ const jsonLd = {
   <div class="wrap contact-grid">
     <figure class="pola"><span class="x-tape" aria-hidden="true"></span><Image src={img('w-attic.jpg')} alt="다락방의 커플과 잠든 강아지 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px" /><figcaption>Cozy Winter Attic (2025)</figcaption></figure>
     <div>
-      <h2 class="display">Let's create<br>something amazing</h2>
+      <p class="display">Let's create<br>something amazing</p>
+      <h2 class="ko">브랜드 일러스트 의뢰 및 출강 문의</h2>
       <p class="lead">작업 의뢰 및 협업 문의는 메일이나 카카오톡 채널을 통해 남겨주시면 최대한 빠르게 답변해 드립니다. 아래 내용을 함께 적어 주시면 첫 답장부터 구체적으로 이야기할 수 있어요.</p>
       <div class="notes">
         <div class="scrap" style="--r:-1deg">
