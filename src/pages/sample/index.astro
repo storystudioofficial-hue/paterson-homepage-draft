@@ -1,0 +1,53 @@
+---
+// 리디자인 시안 모음(검토용)
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SampleBase from '../../layouts/SampleBase.astro';
+import { clips } from '../../data/works';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/img/*', { eager: true });
+const img = (name: string) => images[`../../assets/img/${name}`].default;
+const items = [
+  { href: '/sample/atelier', n: '1', name: '아틀리에', en: 'the atelier', line: '그리는 손과 과정 영상을 첫 화면부터. 클래스 강사 신뢰, 작업 방식이 바로 보여요.', video: clips.hands },
+  { href: '/sample/color-garden', n: '2', name: '컬러 가든', en: 'color garden', line: "'컬러 가드너' 직함을 사이트로. 색점을 누르면 그 색이 들어간 작품이 모여요.", video: clips.daynight },
+  { href: '/sample/seasons', n: '3', name: '사계절', en: 'four seasons', line: '계절마다 첫 화면 그림과 사이트 색이 저절로 바뀌어요. 위 버튼으로 미리 보기.', video: clips.seasons },
+  { href: '/sample/one-picture', n: '4', name: '한 장의 그림 속으로', en: 'inside one picture', line: '다락방 그림 한 장이 사이트 전체. 스크롤하면 창문·선반·테이블로 들어가요.', video: clips.coffee },
+];
+---
+<SampleBase title="시안 모음">
+<style is:global>
+  body { background: #fcf8f3; color: #2f2a22; }
+  .wrap { width: min(1200px, 100% - 48px); margin: 0 auto; padding: 72px 0 120px; }
+  .k { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6b6255; }
+  h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1; margin: 10px 0 14px; }
+  .lead { color: #6b6255; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; }
+  .item { display: grid; grid-template-columns: 160px 1fr; gap: 22px; align-items: center; text-decoration: none; background: #f2ebdf; border-radius: 14px; padding: 18px; transition: transform .25s, background .25s; }
+  .item:hover { transform: translateY(-3px); background: #ebe2d2; }
+  .item video { width: 160px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; }
+  .item b { font-family: "League Spartan", sans-serif; font-size: 13px; color: #677d57; }
+  .item h2 { font-family: "Gowun Batang", serif; font-size: 24px; margin: 2px 0; }
+  .item em { font-family: "Instrument Serif", serif; font-size: 20px; color: #6b6255; }
+  .item p { font-size: 14px; color: #6b6255; margin-top: 8px; }
+  .item span { display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .extra { display: flex; gap: 18px; align-items: center; margin-top: 28px; padding: 18px; border: 1px dashed #cabda7; border-radius: 14px; text-decoration: none; }
+  .extra img { width: 90px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .note { margin-top: 40px; font-size: 13px; color: #6b6255; line-height: 1.8; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .item { grid-template-columns: 110px 1fr; } .item video { width: 110px; } }
+</style>
+<div class="wrap">
+  <p class="k">Paterson Project · redesign samples</p>
+  <h1>four ideas</h1>
+  <p class="lead">mimochai를 참고한 조용한 구성 위에, 서로 완전히 다른 네 가지 방향을 그려 봤어요. 색은 패프의 11월 벽난로 그림과 각 작품 팔레트에서 가져왔고, 영상은 패프 인스타 릴스에서 자른 예시예요.</p>
+  <div class="grid">
+    {items.map((it) => (
+      <a class="item" href={it.href}>
+        <video src={it.video.src} poster={it.video.poster} autoplay muted loop playsinline></video>
+        <div><b>시안 {it.n}</b><h2>{it.name}</h2><em>{it.en}</em><p>{it.line}</p><span>열어 보기 →</span></div>
+      </a>
+    ))}
+  </div>
+  <a class="extra" href="/sample/editorial"><Image src={img('w-flowershop.jpg')} alt="" widths={[200]} sizes="90px" /><div><b style="font-family:'League Spartan';font-size:13px;color:#677d57">참고</b><p style="font-family:'Gowun Batang';font-size:18px">에디토리얼 기본안 (앞서 만든 시안)</p><p style="font-size:13px;color:#6b6255">mimochai 구성을 가장 그대로 따른 기본형</p></div></a>
+  <p class="note">· 모든 시안은 검색에 잡히지 않게 막아 두었고, 운영 사이트와 별개예요.<br>· 영상 속 자막은 릴스 원본에 들어 있는 것이에요. 실제 사이트에는 자막 없는 원본 영상을 받아서 써요.<br>· 클래스 영상은 디지털 작업 영상으로 자리만 잡았어요. 첫 수업 뒤 실제 종이 위 손 영상으로 바꿔요.</p>
+</div>
+</SampleBase>

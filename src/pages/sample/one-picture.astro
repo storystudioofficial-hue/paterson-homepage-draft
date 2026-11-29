@@ -1,0 +1,188 @@
+---
+// 시안 4. 한 장의 그림 속으로: 다락방 그림 한 장을 무대로, 스크롤하면 그림 속 장소로 들어가며 내용이 나온다
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SampleBase from '../../layouts/SampleBase.astro';
+import { works, clips } from '../../data/works';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/img/*', { eager: true });
+const img = (name: string) => images[`../../assets/img/${name}`].default;
+const attic = img('w-attic.jpg');
+const shelf = ['w-picnic.jpg', 'season-summer.jpg', 'w-florist.jpg'].map((f) => works.find((w) => w.file === f)!);
+// 확대 지점(그림 안 위치 비율)과 배율
+const stops = [
+  { x: .5, y: .5, s: 1 },
+  { x: .63, y: .33, s: 2.6 },
+  { x: .40, y: .38, s: 3.2 },
+  { x: .86, y: .52, s: 2.5 },
+  { x: .46, y: .70, s: 2.4 },
+  { x: .76, y: .86, s: 3 },
+  { x: .5, y: .5, s: 1 },
+];
+---
+<SampleBase title="4 한 장의 그림 속으로">
+<style is:global>
+  :root { --night: #162b4e; --red: #a41c19; --cream: #f6efe6; --ink: #241c19; --soft: #7a6c62; }
+  body { background: #1b1714; color: var(--cream); }
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; pointer-events: none; }
+  .top a { pointer-events: auto; text-decoration: none; }
+  .top .logo { font-size: 24px; color: var(--cream); text-shadow: 2px 2px 0 rgba(0,0,0,.25), 3px 3px 0 var(--red); }
+  .top .cta { font-size: 13px; padding: 9px 16px; border-radius: 999px; background: var(--cream); color: var(--ink); }
+
+  .story { position: relative; height: 760vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #2a201b; }
+  .stage .blur { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(34px) brightness(.55); }
+  .world { position: absolute; transform-origin: 0 0; will-change: transform; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .world img { width: 100%; height: 100%; }
+  .world canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .glow { position: absolute; left: 87%; top: 19%; width: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,226,150,.55) 0%, rgba(255,226,150,0) 65%); animation: flick 3.2s ease-in-out infinite; pointer-events: none; mix-blend-mode: screen; }
+  @keyframes flick { 0%, 100% { opacity: .75; } 45% { opacity: 1; } 60% { opacity: .82; } }
+  .note { position: absolute; font-size: clamp(10px, 1.6vh, 22px); color: #3a2c26; animation: float 3.6s ease-in-out infinite; pointer-events: none; }
+  .note.n1 { left: 31%; top: 34%; } .note.n2 { left: 34%; top: 31%; animation-delay: 1.2s; } .note.n3 { left: 80%; top: 41%; animation-delay: .6s; } .note.n4 { left: 82.5%; top: 38%; animation-delay: 1.9s; }
+  @keyframes float { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-160%); opacity: 0; } }
+
+  .panel { position: absolute; right: 5vw; top: 50%; width: min(420px, 90vw); transform: translateY(-40%); opacity: 0; transition: opacity .5s, transform .5s; background: rgba(246,239,230,.95); color: var(--ink); padding: 30px 30px 28px; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); pointer-events: none; }
+  .panel.on { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+  .panel .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  .panel h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 40px; line-height: 1.05; margin: 6px 0 10px; }
+  .panel h3 { font-family: "Gowun Batang", serif; font-size: 19px; margin-bottom: 6px; }
+  .panel p { font-size: 14.5px; color: #5d5049; }
+  .panel .btn { display: inline-block; margin-top: 16px; font-size: 13px; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--cream); text-decoration: none; }
+  .panel .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .panel .thumbs img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+  .panel dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 12px; font-size: 13px; }
+  .panel dt { font-size: 11px; color: var(--soft); }
+  .intro { position: absolute; left: 6vw; bottom: 10vh; max-width: 560px; transition: opacity .5s; }
+  .intro.off { opacity: 0; }
+  .intro small { font-size: 15px; opacity: .85; }
+  .intro h1 { font-family: "Gowun Batang", serif; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.25; margin: 8px 0 14px; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+  .intro p { font-size: 14px; opacity: .85; }
+  .intro .hint { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; font-size: 13px; padding: 8px 14px; border: 1px solid rgba(246,239,230,.5); border-radius: 999px; }
+  .progress { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; }
+  .progress i { width: 7px; height: 7px; border-radius: 50%; background: rgba(246,239,230,.35); transition: background .3s, width .3s; }
+  .progress i.on { background: var(--cream); width: 22px; border-radius: 99px; }
+
+  .moving { background: var(--cream); color: var(--ink); padding: 120px 0; }
+  .moving .wrap { width: min(1180px, 100% - 64px); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .moving h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(44px, 5vw, 70px); line-height: 1; margin: 8px 0 16px; }
+  .moving p { color: var(--soft); }
+  .moving .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .moving video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+  .moving .cap { font-size: 12px; color: var(--soft); margin-top: 8px; }
+  .moving .k { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  footer { background: #1b1714; color: #bfb2a6; font-size: 13px; padding: 30px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .panel { right: 50%; top: auto; bottom: 7vh; transform: translate(50%, 10px); padding: 22px; }
+    .panel.on { transform: translate(50%, 0); }
+    .panel h2 { font-size: 32px; }
+    .intro { left: 20px; right: 20px; bottom: 12vh; }
+    .moving .wrap { grid-template-columns: 1fr; width: calc(100% - 32px); }
+  }
+</style>
+
+<header class="top"><a class="logo spartan" href="#">PA.P</a><a class="cta" href="mailto:paterson_project@naver.com">문의하기</a></header>
+
+<section class="story" id="story" data-stops={JSON.stringify(stops)} data-ratio={attic.width / attic.height}>
+  <div class="stage">
+    <div class="blur" style={`background-image:url(${attic.src})`}></div>
+    <div class="world" id="world">
+      <Image src={attic} alt="다락방에서 음악을 들으며 쉬는 두 사람과 강아지 일러스트" widths={[900, 1600]} sizes="100vw" priority />
+      <canvas id="snow"></canvas>
+      <span class="glow"></span>
+      <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span><span class="note n4">♫</span>
+    </div>
+
+    <div class="intro" id="intro">
+      <small>일러스트레이터 &amp; 컬러 가드너 패프</small>
+      <h1>일상의 색을 발견하고<br>가꾸는 사람</h1>
+      <p>그림 속 다락방으로 들어와 둘러보세요.</p>
+      <span class="hint">↓ 스크롤해서 들어가기</span>
+    </div>
+
+    <article class="panel" data-i="1"><p class="k">창문 · About</p><h2>outside the window</h2><h3>영화 〈패터슨〉에서 가져온 이름</h3><p>매일 같은 하루 속에서 작게 빛나는 순간을 많은 사람과 나누고 싶어서 지은 이름이에요. 반복되는 일상 속 빛나는 변주의 순간을 담습니다.</p></article>
+    <article class="panel" data-i="2"><p class="k">포스터 · Brand collaboration</p><h2>PA.P on the wall</h2><h3>계절 한정 굿즈, 패키지, 시즌 캘린더</h3><p>브랜드의 계절과 이야기에 맞는 그림 의뢰를 받아요. Wildflowers·Dancing Forest는 가상 브랜드에 적용해 본 Concept Work예요.</p><a class="btn" href="mailto:paterson_project@naver.com">작업·협업 문의하기</a></article>
+    <article class="panel" data-i="3"><p class="k">선반 · Portfolio</p><h2>on the shelf</h2><h3>팔레트별로 모은 작업</h3><div class="thumbs">{shelf.map((w) => <Image src={img(w.file)} alt={w.alt} widths={[240]} sizes="120px" />)}</div><a class="btn" href="#moving">작품 더 보기</a></article>
+    <article class="panel" data-i="4"><p class="k">테이블 · Drawing class</p><h2>around the table</h2><h3>그림을 못 그려도 할 수 있을까요?</h3><p>네. 각자 한 장을 끝까지 완성하는 종이 그림 원데이클래스예요. 회사·기관으로 찾아가요.</p><dl><div><dt>인원</dt><dd>행사 규모에 맞춰 협의</dd></div><div><dt>시간</dt><dd>일정에 맞춰 조율</dd></div></dl><a class="btn" href="mailto:paterson_project@naver.com">클래스 일정·견적 문의하기</a></article>
+    <article class="panel" data-i="5"><p class="k">잠든 강아지 · Contact</p><h2>come say hello</h2><p>작업 의뢰 및 협업 문의는 메일이나 카카오톡 채널 '패터슨프로젝트'로 남겨 주세요. 최대한 빠르게 답변해 드려요.</p><a class="btn" href="mailto:paterson_project@naver.com">paterson_project@naver.com</a></article>
+
+    <div class="progress" id="dots">{stops.map(() => <i></i>)}</div>
+  </div>
+</section>
+
+<section class="moving" id="moving">
+  <div class="wrap">
+    <div>
+      <p class="k">Moving pictures</p>
+      <h2>pictures that breathe</h2>
+      <p>실제 버전에서는 이 사이트만을 위한 패프의 작업실 그림을 새로 그리고, 커피 김이 오르고 눈이 내리는 것처럼 살짝 움직이게 만들어요. 아래는 패프가 이미 올린 움직이는 그림 예시예요.</p>
+    </div>
+    <div>
+      <div class="vids">
+        <video src={clips.coffee.src} poster={clips.coffee.poster} autoplay muted loop playsinline></video>
+        <video src={clips.xmas.src} poster={clips.xmas.poster} autoplay muted loop playsinline></video>
+      </div>
+      <p class="cap">예시 영상: 패프 릴스 '날 위해 내리는 커피 한잔', '우리들의 크리스마스 루틴'</p>
+    </div>
+  </div>
+</section>
+<footer><span class="spartan">PA.P</span><span>© Paterson Project · 인스타그램 @paterson.project</span></footer>
+
+<script is:inline>
+  const story = document.getElementById('story');
+  const stops = JSON.parse(story.dataset.stops), ratio = +story.dataset.ratio;
+  const world = document.getElementById('world');
+  const panels = [...document.querySelectorAll('.panel')];
+  const dots = [...document.querySelectorAll('#dots i')];
+  const intro = document.getElementById('intro');
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let box = {};
+  const layout = () => {
+    const vw = innerWidth, vh = innerHeight;
+    let h = vh, w = h * ratio;
+    if (w > vw) { w = vw; h = w / ratio; }
+    if (vw < 860) { w = vw * 1.15; h = w / ratio; if (h < vh) { h = vh; w = h * ratio; } }
+    box = { vw, vh, w, h, left: (vw - w) / 2, top: (vh - h) / 2 };
+    Object.assign(world.style, { width: w + 'px', height: h + 'px', left: box.left + 'px', top: box.top + 'px' });
+  };
+  const render = () => {
+    const r = story.getBoundingClientRect();
+    const total = story.offsetHeight - innerHeight;
+    const p = Math.min(Math.max(-r.top / total, 0), 1) * (stops.length - 1);
+    const i = Math.min(Math.floor(p), stops.length - 2), t = ease(Math.min(Math.max((p - i) * 1.25 - .1, 0), 1));
+    const a = stops[i], b = stops[i + 1];
+    const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t, s = a.s + (b.s - a.s) * t;
+    const zoomed = Math.min((s - 1) / 2.2, 1);
+    const shift = box.vw >= 860 ? -box.vw * .14 * zoomed : 0; // 큰 화면에서는 확대 지점을 왼쪽으로 비켜 글 상자 자리를 남긴다
+    const lift = box.vw < 860 ? box.vh * .18 * zoomed : 0;
+    const tx = box.vw / 2 + shift - box.left - x * box.w * s;
+    const ty = box.vh / 2 - lift - box.top - y * box.h * s;
+    world.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    const near = Math.round(p);
+    panels.forEach((el) => el.classList.toggle('on', +el.dataset.i === near && Math.abs(p - near) < .3));
+    dots.forEach((d, k) => d.classList.toggle('on', k === near));
+    intro.classList.toggle('off', p > .25);
+  };
+  layout(); render();
+  addEventListener('resize', () => { layout(); render(); });
+  addEventListener('scroll', () => requestAnimationFrame(render), { passive: true });
+
+  // 창문 안에만 눈이 내린다(창 세 곳의 위치 비율)
+  const cv = document.getElementById('snow'), ctx = cv.getContext('2d');
+  const wins = [[.05, .19, .21, .26], [.455, .245, .155, .175], [.645, .245, .155, .175]];
+  const flakes = Array.from({ length: 120 }, () => ({ w: Math.floor(Math.random() * 3), x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.4, v: .0015 + Math.random() * .002 }));
+  const fit = () => { cv.width = cv.offsetWidth * 2; cv.height = cv.offsetHeight * 2; };
+  fit(); addEventListener('resize', fit);
+  const snow = () => {
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.9)';
+    wins.forEach(([wx, wy, ww, wh], k) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(wx * W, wy * H, ww * W, wh * H); ctx.clip();
+      flakes.filter((f) => f.w === k).forEach((f) => { f.y += f.v; f.x += Math.sin(f.y * 20) * .0008; if (f.y > 1) f.y = 0; ctx.beginPath(); ctx.arc((wx + f.x * ww) * W, (wy + f.y * wh) * H, f.r * W / 900, 0, Math.PI * 2); ctx.fill(); });
+      ctx.restore();
+    });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(snow);
+  };
+  snow();
+</script>
+</SampleBase>

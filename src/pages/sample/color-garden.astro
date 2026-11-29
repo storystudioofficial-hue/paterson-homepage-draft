@@ -1,0 +1,193 @@
+---
+// 시안 2. 컬러 가든: '컬러 가드너' 직함을 사이트로. 색을 고르면 그 색이 들어간 작품이 모인다
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SampleBase from '../../layouts/SampleBase.astro';
+import { works, clips } from '../../data/works';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/img/*', { eager: true });
+const img = (name: string) => images[`../../assets/img/${name}`].default;
+// 정원처럼 흩어 놓을 색점: 작품별 팔레트 5색을 모두 펼친다(위치는 고정값으로 살짝 어긋나게)
+const seeds = works.flatMap((w, wi) => w.palette.map((c, ci) => ({ c, size: 18 + ((wi * 7 + ci * 13) % 5) * 7, dy: ((wi * 11 + ci * 5) % 7) * 4 - 12 })));
+---
+<SampleBase title="2 컬러 가든">
+<style is:global>
+  :root { --paper: #fbfaf6; --ink: #24231f; --soft: #6d6a61; --line: #e6e1d6; --tint: #fbfaf6; }
+  body { background: var(--paper); color: var(--ink); }
+  .wrap { width: min(1240px, 100% - 64px); margin: 0 auto; }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  .btn { display: inline-block; padding: 12px 20px; font-size: 14px; text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; background: transparent; cursor: pointer; font-family: inherit; }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .top .logo { font-size: 24px; text-decoration: none; color: #677d57; text-shadow: 2px 2px 0 #fff, 3px 3px 0 #fcb6d0; }
+  .top nav { display: flex; gap: 26px; font-size: 14px; }
+  .top nav a { text-decoration: none; }
+
+  .hero { position: relative; padding: 70px 0 80px; transition: background .6s; background: radial-gradient(1200px 520px at 50% 30%, color-mix(in srgb, var(--tint) 34%, var(--paper)) 0%, var(--paper) 70%); }
+  .hero .head { text-align: center; }
+  .hero .who { font-size: 15px; color: var(--soft); }
+  .hero h1 { font-family: "Gowun Batang", serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.35; margin: 6px 0 4px; }
+  .hero .big { font-size: clamp(64px, 10vw, 150px); line-height: .9; margin-top: 10px; }
+  .garden { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 10px; max-width: 980px; margin: 46px auto 0; }
+  .seed { border: 0; border-radius: 50%; background: var(--c); width: var(--s); height: var(--s); transform: translateY(var(--dy)); cursor: pointer; box-shadow: 0 4px 10px -6px rgba(0,0,0,.35); transition: transform .25s, box-shadow .25s; }
+  .seed:hover { transform: translateY(var(--dy)) scale(1.25); box-shadow: 0 8px 16px -6px rgba(0,0,0,.4); }
+  .seed.on { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .picked { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 40px; font-size: 14px; color: var(--soft); min-height: 40px; }
+  .picked .sw { width: 34px; height: 34px; border-radius: 50%; background: var(--tint); border: 1px solid var(--line); }
+  .picked code { font-family: "League Spartan", sans-serif; font-size: 16px; color: var(--ink); letter-spacing: .04em; }
+
+  .gallery { padding: 30px 0 120px; }
+  .gallery .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .gallery h2 { font-size: clamp(40px, 4.6vw, 60px); line-height: 1; }
+  .ggrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 18px; }
+  .card { transition: opacity .4s, transform .4s; }
+  .card.dim { opacity: .14; transform: scale(.97); }
+  .card img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+  .card .bar { display: flex; height: 14px; margin-top: 10px; border-radius: 3px; overflow: hidden; }
+  .card .bar i { flex: 1; background: var(--c); position: relative; }
+  .card .bar i:hover::after { content: attr(data-hex); position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 11px; background: var(--ink); color: #fff; padding: 2px 6px; border-radius: 3px; white-space: nowrap; font-style: normal; }
+  .card h3 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 19px; margin-top: 8px; line-height: 1.3; }
+  .card p { font-size: 12px; color: var(--soft); }
+
+  .versions { background: #1f2340; color: #eef0f6; padding: 120px 0; }
+  .versions .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .versions .eyebrow { color: #aab0cc; }
+  .versions h2 { font-size: clamp(44px, 5vw, 70px); line-height: 1; margin: 10px 0 18px; color: #fff; }
+  .versions p { color: #c9cde0; max-width: 460px; }
+  .versions .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .versions video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; }
+  .versions .cap { font-size: 12px; color: #aab0cc; margin-top: 8px; }
+  .versions ul { list-style: none; margin-top: 26px; display: grid; gap: 10px; }
+  .versions li { display: flex; gap: 12px; align-items: center; font-size: 15px; }
+  .versions li i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); flex: none; }
+
+  .concept { padding: 120px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .concept .imgs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+  .concept .imgs img { border-radius: 4px; aspect-ratio: 4 / 5; object-fit: cover; }
+  .concept h2 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.02; margin: 10px 0 14px; }
+  .concept p { color: var(--soft); }
+  .pbar { display: flex; height: 54px; margin-top: 26px; border-radius: 6px; overflow: hidden; }
+  .pbar i { flex: var(--w); background: var(--c); display: flex; align-items: flex-end; padding: 6px; font-style: normal; font-size: 10px; color: rgba(255,255,255,.85); }
+  .pbar-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin-top: 6px; }
+
+  .klass { border-top: 1px solid var(--line); padding: 110px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .klass h2 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.02; margin: 10px 0 14px; }
+  .klass h3 { font-family: "Gowun Batang", serif; font-size: 22px; margin-bottom: 8px; }
+  .klass dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 24px 0 28px; }
+  .klass dl div { background: var(--paper); padding: 16px; }
+  .klass dt { font-size: 12px; color: var(--soft); }
+  .contact { text-align: center; padding: 110px 0 130px; }
+  .contact h2 { font-size: clamp(46px, 6vw, 84px); line-height: 1; }
+  .contact p { color: var(--soft); margin: 16px auto 28px; }
+  footer { border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); padding: 30px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .wrap { width: calc(100% - 32px); }
+    .top nav { display: none; }
+    .ggrid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+    .versions .grid, .concept, .klass { grid-template-columns: 1fr; }
+    .garden { gap: 8px; }
+  }
+</style>
+
+<header class="top"><div class="wrap"><a class="logo spartan" href="#">PA.P</a><nav><a href="#garden">컬러 가든</a><a href="#versions">색 버전</a><a href="#concept">브랜드 협업</a><a href="#class">단체 클래스</a><a href="#contact">문의</a></nav></div></header>
+
+<section class="hero" id="garden">
+  <div class="wrap head">
+    <p class="who">일러스트레이터 &amp; 컬러 가드너 패프</p>
+    <h1>일상의 색을 발견하고 가꾸는 사람</h1>
+    <p class="big serif-en">color garden</p>
+  </div>
+  <div class="garden wrap" aria-label="작품 팔레트 색점">
+    {seeds.map((s) => <button class="seed" style={`--c:${s.c};--s:${s.size}px;--dy:${s.dy}px`} data-c={s.c} aria-label={`색 ${s.c} 고르기`}></button>)}
+  </div>
+  <div class="picked" aria-live="polite"><span class="sw"></span><span id="pickedText">색을 하나 눌러 보세요. 그 색이 들어간 작품이 모여요.</span> <button class="btn" id="reset" hidden>전체 보기</button></div>
+</section>
+
+<section class="gallery wrap">
+  <div class="head"><div><p class="eyebrow">Works by color</p><h2 class="serif-en">picked from the garden</h2></div><p style="color:var(--soft);font-size:14px">작품마다 패프가 고른 팔레트 5색</p></div>
+  <div class="ggrid" id="ggrid">
+    {works.map((w) => (
+      <figure class="card" data-palette={w.palette.join(',')}>
+        <Image src={img(w.file)} alt={w.alt} widths={[400, 700]} sizes="(max-width: 860px) 46vw, 290px" />
+        <div class="bar">{w.palette.map((c) => <i style={`--c:${c}`} data-hex={c}></i>)}</div>
+        <h3>{w.title}</h3><p>{w.group} · {w.year}</p>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section class="versions" id="versions">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">One picture, many colors</p>
+      <h2 class="serif-en">same scene,<br>new light</h2>
+      <p>같은 그림도 색을 바꾸면 다른 시간, 다른 계절이 돼요. 패프는 남색 곱하기 레이어로 밤을 만들고, 빛이 나는 곳만 밝혀 낮 그림을 밤 그림으로 바꿔요.</p>
+      <ul>
+        <li><i style="--c:#6aa7d8"></i>낮: 하늘색 창, 따뜻한 햇살</li>
+        <li><i style="--c:#3b3f8c"></i>밤: 남색 곱하기 레이어</li>
+        <li><i style="--c:#f3d36b"></i>빛: 스탠드·TV만 추가 레이어로</li>
+      </ul>
+    </div>
+    <div>
+      <div class="vids">
+        <video src={clips.daynight.src} poster={clips.daynight.poster} autoplay muted loop playsinline></video>
+        <img src="/sample-media/daynight-split.jpg" alt="낮 버전과 밤 버전을 나란히 보여 주는 장면" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px" />
+      </div>
+      <p class="cap">예시 영상: 패프 릴스 '낮 그림, 밤으로 바꾸는 법'</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap concept" id="concept">
+  <div class="imgs">
+    <Image src={img('cw-tea.png')} alt="잔꽃 패턴 차 패키지 목업" widths={[500, 900]} sizes="(max-width: 860px) 55vw, 340px" />
+    <Image src={img('cw-tea-pattern.jpg')} alt="잔꽃 패턴 원화" widths={[400, 700]} sizes="(max-width: 860px) 40vw, 260px" />
+  </div>
+  <div>
+    <p class="eyebrow">Brand collaboration · Concept Work</p>
+    <h2 class="serif-en">a palette,<br>planned</h2>
+    <p>Wildflowers (Concept Work). 깊이 있는 숲의 초록을 주조색으로 기획하고, 그 위로 핑크와 화이트의 꽃송이를 리듬감 있게 배치했어요. 브랜드 협업은 그림보다 먼저 색의 비율을 정하는 데서 시작해요.</p>
+    <div class="pbar"><i style="--c:#2a4816;--w:12">주조색</i><i style="--c:#4c7932;--w:6"></i><i style="--c:#74964a;--w:2"></i><i style="--c:#ebe5c7;--w:4"></i><i style="--c:#e7b625;--w:1.5"></i><i style="--c:#c52664;--w:1.5">액센트</i></div>
+    <div class="pbar-legend"><span>숲의 초록 (주조색)</span><span>핑크·옐로 (액센트)</span></div>
+  </div>
+</section>
+
+<section class="wrap klass" id="class">
+  <div><p class="eyebrow">Drawing class</p><h2 class="serif-en">color it,<br>together</h2></div>
+  <div>
+    <h3>그림을 못 그려도 할 수 있을까요?</h3>
+    <p style="color:var(--soft)">네. 잘 그린 그림을 뽑는 수업이 아니라, 각자 한 장을 끝까지 완성하는 수업이에요.</p>
+    <dl><div><dt>수업 형태</dt><dd>종이 그림 원데이클래스</dd></div><div><dt>장소</dt><dd>회의실, 강의실로 출강</dd></div><div><dt>인원</dt><dd>행사 규모에 맞춰 협의</dd></div><div><dt>시간</dt><dd>일정에 맞춰 조율</dd></div></dl>
+    <a class="btn solid" href="#contact">클래스 일정·견적 문의하기</a>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact"><h2 class="serif-en">let's create something amazing</h2><p>작업 의뢰 및 협업 문의는 메일이나 카카오톡 채널로 남겨 주세요.</p><a class="btn solid" href="mailto:paterson_project@naver.com">paterson_project@naver.com</a></section>
+<footer><div class="wrap"><span class="spartan">PA.P</span><span>© Paterson Project · 인스타그램 @paterson.project</span></div></footer>
+
+<script is:inline>
+  // 색을 고르면: 배경을 그 색으로 물들이고, 비슷한 색이 들어간 작품만 진하게 보여 준다
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const cards = [...document.querySelectorAll('.card')];
+  const grid = document.getElementById('ggrid');
+  const text = document.getElementById('pickedText');
+  const reset = document.getElementById('reset');
+  const pick = (btn) => {
+    document.querySelectorAll('.seed').forEach((s) => s.classList.toggle('on', s === btn));
+    const c = btn.dataset.c, rgb = hex(c);
+    document.documentElement.style.setProperty('--tint', c);
+    const scored = cards.map((card) => ({ card, d: Math.min(...card.dataset.palette.split(',').map((p) => dist(rgb, hex(p)))) })).sort((a, b) => a.d - b.d);
+    let n = 0;
+    scored.forEach(({ card, d }) => { const hit = d < 48; card.classList.toggle('dim', !hit); if (hit) n++; grid.appendChild(card); });
+    text.innerHTML = `<code>${c.toUpperCase()}</code> 이 색이 들어간 작품 ${n}점`;
+    reset.hidden = false;
+    document.querySelector('.gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  document.querySelectorAll('.seed').forEach((b) => b.addEventListener('click', () => pick(b)));
+  reset.addEventListener('click', () => { cards.forEach((c) => { c.classList.remove('dim'); grid.appendChild(c); }); document.querySelectorAll('.seed').forEach((s) => s.classList.remove('on')); document.documentElement.style.setProperty('--tint', '#fbfaf6'); text.textContent = '색을 하나 눌러 보세요. 그 색이 들어간 작품이 모여요.'; reset.hidden = true; });
+</script>
+</SampleBase>

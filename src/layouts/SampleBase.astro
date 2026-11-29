@@ -1,0 +1,35 @@
+---
+// 리디자인 시안 공통 틀(검토용, 검색 노출 막음)
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title} · 패터슨 프로젝트 시안</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=League+Spartan:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style is:global>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Pretendard", system-ui, sans-serif; font-size: 16px; line-height: 1.75; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .serif-en { font-family: "Instrument Serif", "Gowun Batang", serif; font-weight: 400; letter-spacing: -.01em; }
+  .serif-ko { font-family: "Gowun Batang", serif; }
+  .spartan { font-family: "League Spartan", sans-serif; font-weight: 800; }
+  .sample-badge { position: fixed; right: 14px; bottom: 14px; z-index: 100; display: flex; gap: 6px; align-items: center; background: #2b2420; color: #f2ebdf; font-size: 12px; padding: 8px 12px; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px -8px rgba(0,0,0,.5); }
+  .sample-badge:hover { background: #46543b; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<slot />
+<a class="sample-badge" href="/sample">← 시안 모음 · 검토용</a>
+</body>
+</html>
