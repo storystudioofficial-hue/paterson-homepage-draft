@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*', { eager: true });
 const img = (name: string) => images[`../assets/img/${name}`].default;
 
-const title = '일러스트레이터 패프(패터슨 프로젝트) | 브랜드 일러스트, 기업 단체 그림 클래스';
+const title = '일러스트레이터 패프(패터슨 프로젝트) | 브랜드·패키지 일러스트 & 기업 단체 원데이클래스';
 const description = '일상의 색을 발견하고 가꾸는 일러스트레이터 패프(패터슨 프로젝트)입니다. 시즌 굿즈와 패키지, 캘린더 일러스트 협업 및 기업·기관 출장 단체 그림 원데이클래스 문의를 받습니다.';
 const ogDescription = '일상의 색을 발견하고 가꾸는 사람, 일러스트레이터 패프. 브랜드 일러스트 협업과 기업·기관 출장 단체 그림 원데이클래스 안내.';
 
@@ -596,7 +596,7 @@ const jsonLd = {
     <div class="lb-info">
       <div>
         <p class="lb-group" id="lb-group"></p>
-        <h3 class="lb-title" id="lb-title"></h3>
+        <p class="lb-title" id="lb-title"></p>
       </div>
       <div class="lb-palette" id="lb-palette" aria-label="작품 주요 색상"></div>
     </div>
