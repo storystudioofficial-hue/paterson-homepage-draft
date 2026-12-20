@@ -7,8 +7,8 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*', {
 const img = (name: string) => images[`../assets/img/${name}`].default;
 
 const title = '일러스트레이터 패프(패터슨 프로젝트) | 브랜드·패키지 일러스트 & 기업 단체 원데이클래스';
-const description = '일상의 색을 발견하고 가꾸는 일러스트레이터 패프(패터슨 프로젝트)입니다. 시즌 굿즈와 패키지, 캘린더 일러스트 협업 및 기업·기관 출장 단체 그림 원데이클래스 문의를 받습니다.';
-const ogDescription = '일상의 색을 발견하고 가꾸는 사람, 일러스트레이터 패프. 브랜드 일러스트 협업과 기업·기관 출장 단체 그림 원데이클래스 안내.';
+const description = '일상의 색을 발견하고 가꾸는 일러스트레이터 패프(패터슨 프로젝트)예요. 브랜드 패키지·굿즈·캘린더 일러스트 협업과 기업·기관 출장 단체 그림 원데이클래스 문의를 받아요.';
+const ogDescription = '일상의 색을 발견하고 가꾸는 일러스트레이터 패프예요. 브랜드 일러스트 협업과 기업·기관 출장 단체 그림 원데이클래스 문의를 받아요.';
 
 // 블로그: 빌드할 때 네이버 블로그 RSS에서 최신 3편을 읽는다(무료 배경화면 배포 글은 뺀다). 실패하면 아래 기본 글을 보여 준다.
 const FALLBACK_POSTS = [
@@ -56,9 +56,9 @@ const portfolioGroups = [
     medium: '',
     cols: 3,
     works: [
-      { file: 'w-jeep.jpg', alt: '빨간 지프와 캠핑하는 커플, 강아지', title: 'Jeep, Camp, and Us (2025)', tape: 't-green', colors: ['#708c37', '#90b2ac', '#b4cfc8', '#ae0a11', '#edf4f3'] },
-      { file: 'w-hongkong.jpg', alt: '빨간 2층 트램이 지나가는 홍콩 거리', title: 'Hongkong (2026)', tape: '', colors: ['#2c5315', '#49752a', '#716954', '#928975', '#b0a995'] },
-      { file: 'season-summer.jpg', alt: '능소화 덩굴 아래 파라솔 테이블에 앉은 두 사람', title: '능소화의 계절 (2025)', tape: 't-yellow', colors: ['#336c2a', '#759031', '#b1af8f', '#d4c9b2', '#f4f8f7'] },
+      { file: 'w-jeep.jpg', alt: '빨간 지프 옆에서 캠핑하는 커플과 강아지 일러스트', title: 'Jeep, Camp, and Us (2025)', tape: 't-green', colors: ['#708c37', '#90b2ac', '#b4cfc8', '#ae0a11', '#edf4f3'] },
+      { file: 'w-hongkong.jpg', alt: '빨간 2층 트램이 지나가는 홍콩 거리 일러스트', title: 'Hongkong (2026)', tape: '', colors: ['#2c5315', '#49752a', '#716954', '#928975', '#b0a995'] },
+      { file: 'season-summer.jpg', alt: '능소화 덩굴 아래 파라솔 테이블에 앉은 두 사람 일러스트', title: '능소화의 계절 (2025)', tape: 't-yellow', colors: ['#336c2a', '#759031', '#b1af8f', '#d4c9b2', '#f4f8f7'] },
     ],
   },
   {
@@ -70,9 +70,9 @@ const portfolioGroups = [
     medium: '',
     cols: 3,
     works: [
-      { file: 'w-seollal.jpg', alt: '눈 덮인 한옥 앞 한복 차림 두 사람과 고양이', title: '눈오는 설날 (2026)', tape: 't-blue', colors: ['#772d10', '#908f8f', '#b4b4b2', '#d0d1d1', '#f5f7f8'] },
-      { file: 'season-winter.jpg', alt: '눈 덮인 자작나무 숲의 새끼 사슴', title: '자작나무 숲 속에 사슴 한 마리 (2025)', tape: '', colors: ['#1a5773', '#3083a8', '#afb0b0', '#d1d3d2', '#f2f3f4'] },
-      { file: 'w-ramen.jpg', alt: '발코니에서 컵라면 먹는 커플', title: 'La Vie Ramen (2025)', tape: 't-yellow', colors: ['#323130', '#8b9193', '#aeb2b3', '#f0d3af', '#eff6f9'] },
+      { file: 'w-seollal.jpg', alt: '눈 덮인 한옥 앞 한복 차림의 두 사람과 고양이 일러스트', title: '눈오는 설날 (2026)', tape: 't-blue', colors: ['#772d10', '#908f8f', '#b4b4b2', '#d0d1d1', '#f5f7f8'] },
+      { file: 'season-winter.jpg', alt: '눈 덮인 자작나무 숲의 새끼 사슴 일러스트', title: '자작나무 숲 속에 사슴 한 마리 (2025)', tape: '', colors: ['#1a5773', '#3083a8', '#afb0b0', '#d1d3d2', '#f2f3f4'] },
+      { file: 'w-ramen.jpg', alt: '발코니에서 컵라면을 먹는 커플 일러스트', title: 'La Vie Ramen (2025)', tape: 't-yellow', colors: ['#323130', '#8b9193', '#aeb2b3', '#f0d3af', '#eff6f9'] },
     ],
   },
   {
@@ -81,13 +81,13 @@ const portfolioGroups = [
     title: 'Simple & Round',
     accent: '#6f8c2f',
     desc: '두터운 질감의 브러시로 담아낸 단순한 형태의 일상들',
-    medium: 'Digital Illustration (Gouache, Oil Paint Brush), Procreate.',
+    medium: 'Digital Illustration (Gouache, Oil Paint Brush) · Procreate',
     cols: 4,
     works: [
-      { file: 'season-spring.jpg', alt: '튤립 꽃밭과 토끼 두 마리', title: 'Tulip Ripple (2026)', tape: 't-yellow', colors: ['#547231', '#91ac55', '#bcc94c', '#f4ce90', '#d2ebed'] },
-      { file: 'w-picnic.jpg', alt: '강아지와 소풍하는 여성', title: 'Picinic With (2026)', tape: '', colors: ['#74b16b', '#bac972', '#b4895a', '#d0d0b1', '#f0ead3'] },
-      { file: 'w-flowershop.jpg', alt: '꽃집 앞에서 물 주는 할아버지', title: '패터슨 할아버지의 꽃집 (2026)', tape: 't-green', colors: ['#6ab06e', '#faa871', '#ca796b', '#cdd2d4', '#edf4f2'] },
-      { file: 'w-tennis.jpg', alt: '숲속 테니스 코트에서 테니스 치는 사람들', title: 'Tennis court (2026)', tape: 't-blue', colors: ['#3b6b3a', '#518d53', '#70ac6f', '#94b994', '#f4fcf8'] },
+      { file: 'season-spring.jpg', alt: '튤립 꽃밭과 나무 아래 토끼 두 마리 일러스트', title: 'Tulip Ripple (2026)', tape: 't-yellow', colors: ['#547231', '#91ac55', '#bcc94c', '#f4ce90', '#d2ebed'] },
+      { file: 'w-picnic.jpg', alt: '잔디밭에서 강아지와 소풍하는 여성 일러스트', title: 'Picinic With (2026)', tape: '', colors: ['#74b16b', '#bac972', '#b4895a', '#d0d0b1', '#f0ead3'] },
+      { file: 'w-flowershop.jpg', alt: '꽃집 앞에서 물을 주는 할아버지 일러스트', title: '패터슨 할아버지의 꽃집 (2026)', tape: 't-green', colors: ['#6ab06e', '#faa871', '#ca796b', '#cdd2d4', '#edf4f2'] },
+      { file: 'w-tennis.jpg', alt: '숲속 테니스 코트에서 테니스 치는 사람들 일러스트', title: 'Tennis court (2026)', tape: 't-blue', colors: ['#3b6b3a', '#518d53', '#70ac6f', '#94b994', '#f4fcf8'] },
     ],
   },
   {
@@ -96,12 +96,12 @@ const portfolioGroups = [
     title: 'Oil Pastel Texture',
     accent: '#3e84b8',
     desc: '폭닥하고 부드러운 오일파스텔의 따뜻한 질감',
-    medium: 'Digital Illustration (Oil Pastel Brush), Procreate.',
+    medium: 'Digital Illustration (Oil Pastel Brush) · Procreate',
     cols: 3,
     works: [
-      { file: 'w-beach.jpg', alt: '바닷가에서 모래놀이하는 아이들', title: 'Beach Explorer (2026)', tape: 't-blue', colors: ['#3092d3', '#8dcbfc', '#d9b48a', '#f4d1a9', '#f0f6fa'] },
-      { file: 'w-florist.jpg', alt: '꽃집 안의 플로리스트와 손님', title: "The Florist's Studio (2025)", tape: 't-yellow', colors: ['#486e38', '#8b572d', '#a7754c', '#d6b189', '#f3edd9'] },
-      { file: 'w-sprouting.jpg', alt: '온실과 분수, 꽃밭이 있는 수목원 풍경', title: 'Memories, Sprouting (2026)', tape: '', colors: ['#94b148', '#d58c6c', '#f6d0b7', '#cce5d9', '#f1f6f7'] },
+      { file: 'w-beach.jpg', alt: '바닷가에서 모래놀이하는 아이들 일러스트', title: 'Beach Explorer (2026)', tape: 't-blue', colors: ['#3092d3', '#8dcbfc', '#d9b48a', '#f4d1a9', '#f0f6fa'] },
+      { file: 'w-florist.jpg', alt: '꽃집 안의 플로리스트와 손님 일러스트', title: "The Florist's Studio (2025)", tape: 't-yellow', colors: ['#486e38', '#8b572d', '#a7754c', '#d6b189', '#f3edd9'] },
+      { file: 'w-sprouting.jpg', alt: '온실과 분수, 꽃밭이 있는 수목원 풍경 일러스트', title: 'Memories, Sprouting (2026)', tape: '', colors: ['#94b148', '#d58c6c', '#f6d0b7', '#cce5d9', '#f1f6f7'] },
     ],
   },
   {
@@ -113,9 +113,9 @@ const portfolioGroups = [
     medium: '',
     cols: 3,
     works: [
-      { file: 'w-wintercoming.jpg', alt: '눈 내리는 밤 파리 건물과 창 속 사람들', title: 'Winter Is Coming (2025)', tape: 't-blue', colors: ['#162b4e', '#34466f', '#ab8f73', '#d0b493', '#e6d8c8'] },
-      { file: 'w-frosty.jpg', alt: '눈사람과 아이들', title: 'Four Kids and a Frosty Friend (2025)', tape: '', colors: ['#0e340e', '#546b4c', '#74896e', '#accde5', '#eff0f1'] },
-      { file: 'w-attic.jpg', alt: '다락방의 커플과 잠든 강아지', title: 'Cozy Winter Attic (2025)', tape: 't-yellow', colors: ['#162b4e', '#a41c19', '#907664', '#c6b2a5', '#e6d9d1'] },
+      { file: 'w-wintercoming.jpg', alt: '눈 내리는 밤 파리 건물과 창 속 사람들 일러스트', title: 'Winter Is Coming (2025)', tape: 't-blue', colors: ['#162b4e', '#34466f', '#ab8f73', '#d0b493', '#e6d8c8'] },
+      { file: 'w-frosty.jpg', alt: '눈사람과 아이들 일러스트', title: 'Four Kids and a Frosty Friend (2025)', tape: '', colors: ['#0e340e', '#546b4c', '#74896e', '#accde5', '#eff0f1'] },
+      { file: 'w-attic.jpg', alt: '다락방의 커플과 잠든 강아지 일러스트', title: 'Cozy Winter Attic (2025)', tape: 't-yellow', colors: ['#162b4e', '#a41c19', '#907664', '#c6b2a5', '#e6d9d1'] },
     ],
   },
   {
@@ -127,10 +127,13 @@ const portfolioGroups = [
     medium: '',
     cols: 1,
     works: [
-      { file: 'w-matcha.jpg', alt: '말차 메뉴 12종 조각 그림', title: 'Matcha Girlie (2026)', tape: 't-green', wide: true, colors: ['#719052', '#94b171', '#b0c592', '#eab5ca', '#f9f7f4'] },
+      { file: 'w-matcha.jpg', alt: '말차 메뉴 12종을 그린 스팟 일러스트', title: 'Matcha Girlie (2026)', tape: 't-green', wide: true, colors: ['#719052', '#94b171', '#b0c592', '#eab5ca', '#f9f7f4'] },
     ],
   },
 ];
+
+// 대체 텍스트: 같은 작품은 첫 화면·포트폴리오·문의 구역 어디서나 같은 설명을 쓴다
+const altOf: Record<string, string> = Object.fromEntries(portfolioGroups.flatMap((g) => g.works.map((w) => [w.file, w.alt])));
 
 const filterTabs = [
   { key: 'all', label: '전체', count: 17 },
@@ -143,6 +146,7 @@ const filterTabs = [
 
 // 클래스 FAQ: 화면과 JSON-LD(FAQPage)가 이 목록 하나를 같이 쓴다
 const faqs = [
+  { q: '그림을 처음 그려 보는 분도 참여할 수 있나요?', a: '네, 그림 경험이 없어도 괜찮아요. 화면 전체를 한 번에 그리는 대신 작은 요소부터 차근차근 채워 나가며 한 장을 완성해요.' },
   { q: '재료는 무엇을 쓰나요?', a: '태블릿 없이 종이와 드로잉 재료로 진행해요. 세부 재료는 행사 성격과 수업 구성에 맞춰 제안해 드려요.' },
   { q: '누가 진행하나요?', a: '일러스트레이터 패프가 직접 진행해요.' },
   { q: '인원과 소요 시간은 어떻게 되나요?', a: '행사 규모와 일정에 따라 유연하게 조율해요. 예상 인원과 희망 시간을 알려 주시면 알맞은 구성을 안내해 드려요.' },
@@ -178,16 +182,16 @@ const jsonLd = {
     {
       '@type': 'Service',
       name: '브랜드 일러스트 협업',
-      serviceType: '일러스트레이션',
-      description: '시즌 굿즈와 패키지, 캘린더에 들어갈 브랜드 일러스트 협업 의뢰',
+      serviceType: '브랜드·패키지 일러스트레이션',
+      description: '브랜드 패키지와 시즌 굿즈, 캘린더에 들어갈 일러스트를 그려요. 포트폴리오 작품은 개인 작업이고, 패키지 적용 예시는 가상 브랜드 작업이에요.',
       provider: person,
       areaServed: 'KR',
     },
     {
       '@type': 'Service',
       name: '단체 그림 원데이클래스',
-      serviceType: '원데이클래스',
-      description: '기업과 기관의 회의실·강의실로 찾아가는 출장 단체 그림 원데이클래스입니다. 인원, 시간, 비용은 행사 조건을 확인한 뒤 안내합니다.',
+      serviceType: '기업·기관 출장 원데이클래스',
+      description: '기업과 기관의 회의실·강의실로 찾아가는 출장 단체 그림 원데이클래스예요. 인원, 시간, 비용은 행사 조건을 확인한 뒤 안내해요.',
       provider: person,
       areaServed: 'KR',
     },
@@ -231,8 +235,7 @@ const jsonLd = {
   <div class="wrap">
     <div class="hero-copy">
       <div class="hero-left">
-        <p class="eyebrow">일러스트레이터 &amp; 컬러 가드너 패프 · PA.P</p>
-        <h1>일상의 색을 발견하고<br>가꾸는 사람</h1>
+        <h1><span class="eyebrow">일러스트레이터 &amp; 컬러 가드너 패프 · PA.P</span>일상의 색을 발견하고<br>가꾸는 사람</h1>
         <p class="what-line">
           <span class="dot-sep" aria-hidden="true"></span>컬러 팔레트 기획 · 패키지 일러스트 디자인 · 브랜드 협업
         </p>
@@ -249,24 +252,24 @@ const jsonLd = {
     <div class="collage" aria-label="패프의 대표 작품 콜라주" data-lb-scope="hero">
       <figure class="pola c1" data-lightbox data-title="Picinic With (2026)" data-group="Simple & Round" data-colors="#74b16b,#bac972,#b4895a,#d0d0b1,#f0ead3" tabindex="0" role="button" aria-label="Picinic With (2026) 작품 크게 보기">
         <span class="tape top"></span>
-        <Image src={img('w-picnic.jpg')} alt="잔디밭에서 강아지와 소풍하는 여성 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px" priority />
+        <Image src={img('w-picnic.jpg')} alt={altOf['w-picnic.jpg']} widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px" priority />
         <figcaption>Picinic With (2026)</figcaption>
       </figure>
       <figure class="pola c2" data-lightbox data-title="Hongkong (2026)" data-group="Color Palette ; Green & Red" data-colors="#2c5315,#49752a,#716954,#928975,#b0a995" tabindex="0" role="button" aria-label="Hongkong (2026) 작품 크게 보기">
         <span class="tape corner t-green"></span>
-        <Image src={img('w-hongkong.jpg')} alt="빨간 2층 트램이 지나가는 홍콩 거리 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 340px" priority />
+        <Image src={img('w-hongkong.jpg')} alt={altOf['w-hongkong.jpg']} widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 340px" priority />
       </figure>
       <figure class="pola c3" data-lightbox data-title="Tulip Ripple (2026)" data-group="Simple & Round" data-colors="#547231,#91ac55,#bcc94c,#f4ce90,#d2ebed" tabindex="0" role="button" aria-label="Tulip Ripple (2026) 작품 크게 보기">
         <span class="tape top t-yellow" style="--w:76px"></span>
-        <Image src={img('season-spring.jpg')} alt="튤립 꽃밭과 나무 아래 토끼 두 마리" widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 300px" priority />
+        <Image src={img('season-spring.jpg')} alt={altOf['season-spring.jpg']} widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 300px" priority />
       </figure>
       <figure class="pola c4" data-lightbox data-title="Winter Is Coming (2025)" data-group="Winter Mood" data-colors="#162b4e,#34466f,#ab8f73,#d0b493,#e6d8c8" tabindex="0" role="button" aria-label="Winter Is Coming (2025) 작품 크게 보기">
         <span class="tape corner-r t-blue"></span>
-        <Image src={img('w-wintercoming.jpg')} alt="눈 내리는 밤 파리 건물 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 340px" priority />
+        <Image src={img('w-wintercoming.jpg')} alt={altOf['w-wintercoming.jpg']} widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 340px" priority />
       </figure>
       <figure class="pola c5" data-lightbox data-title="Matcha Girlie (2026)" data-group="Spot Illustration" data-colors="#719052,#94b171,#b0c592,#eab5ca,#f9f7f4" tabindex="0" role="button" aria-label="Matcha Girlie (2026) 작품 크게 보기">
         <span class="tape top" style="--w:70px;--tr:5deg"></span>
-        <Image src={img('w-matcha.jpg')} alt="말차 메뉴 조각 그림 모음" widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 280px" priority />
+        <Image src={img('w-matcha.jpg')} alt={altOf['w-matcha.jpg']} widths={[400, 800, 1200]} sizes="(max-width: 760px) 46vw, 280px" priority />
       </figure>
       <div class="palette-card c6" aria-hidden="true">
         <p class="palette-label">paterson palette</p>
@@ -281,8 +284,8 @@ const jsonLd = {
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker" style="--k:var(--forest)">PORTFOLIO</p>
-      <h2 class="sec-title">브랜드 및 시즌 일러스트</h2>
-      <p class="lead">작품 아래 컬러 칩은 그림에 사용한 주요 색 다섯 가지예요. 작품을 누르면 크게 볼 수 있어요.</p>
+      <h2 class="sec-title">시즌·일상 일러스트 포트폴리오</h2>
+      <p class="lead">작품 아래 컬러 칩은 그림에 사용한 주요 색 다섯 가지예요. 작품을 누르면 크게 볼 수 있어요. 여기 실린 그림은 모두 개인 작업이에요. 원하는 화풍과 컬러 무드를 골라 브랜드 일러스트 협업을 문의하실 수 있어요.</p>
     </div>
 
     <div class="filter-bar" role="tablist" aria-label="포트폴리오 분류">
@@ -348,16 +351,16 @@ const jsonLd = {
     <div class="sec-head">
       <p class="kicker" style="--k:var(--berry)">CONCEPT WORK</p>
       <h2 class="sec-title">패키지·굿즈 적용 예시</h2>
-      <p class="lead">브랜드 제품에 일러스트를 입혔을 때의 인상을 보여 드리기 위해, 가상 브랜드를 가정해 만든 작업이에요.</p>
+      <p class="lead">브랜드 제품에 일러스트를 적용했을 때의 인상을 보여 드리기 위해 만든 가상 브랜드 작업이에요.</p>
     </div>
 
     <div class="case">
       <div class="case-img">
         <figure class="case-frame" data-lightbox data-title="Wildflowers — Blooming Brew (Concept Work)" data-group="Concept Work" data-colors="#2a4816,#4c7932,#74964a,#ebe5c7,#e7b625,#c52664" tabindex="0" role="button" aria-label="Wildflowers 패키지 목업 크게 보기">
-          <Image src={img('cw-tea.png')} alt="잔꽃 패턴을 입힌 차 상자와 봉투 목업" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
+          <Image src={img('cw-tea.png')} alt="Wildflowers 콘셉트 작업: 가상 브랜드 Blooming Brew의 차 상자와 봉투에 잔꽃 패턴 일러스트를 적용한 목업" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
         </figure>
         <figure class="case-frame case-art" data-lightbox data-title="Wildflowers 원화 패턴 (2026)" data-group="Concept Work" data-colors="#2a4816,#4c7932,#74964a,#ebe5c7,#e7b625,#c52664" tabindex="0" role="button" aria-label="Wildflowers 패턴 원화 크게 보기">
-          <Image src={img('cw-tea-pattern.jpg')} alt="초록 붓터치 위 흰색과 분홍 잔꽃 패턴 원화" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
+          <Image src={img('cw-tea-pattern.jpg')} alt="Wildflowers 원화: 초록 붓터치 위 흰색과 분홍 잔꽃 패턴 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
         </figure>
       </div>
       <div class="case-body">
@@ -365,23 +368,23 @@ const jsonLd = {
           <i style="--c:#2a4816;--w:12"></i><i style="--c:#4c7932;--w:6"></i><i style="--c:#74964a;--w:2"></i><i style="--c:#ebe5c7;--w:4"></i><i style="--c:#e7b625;--w:1.5"></i><i style="--c:#c52664;--w:1.5"></i>
         </div>
         <dl class="case-meta">
-          <div><dt>Project Title</dt><dd>Wildflowers</dd></div>
-          <div><dt>Client</dt><dd>Blooming Brew <span class="badge">Concept Work</span></dd></div>
+          <div><dt>Project</dt><dd>Wildflowers</dd></div>
+          <div><dt>Brand</dt><dd>Blooming Brew <span class="badge">Concept Work</span></dd></div>
           <div><dt>Role</dt><dd>Illustration &amp; Package Design</dd></div>
         </dl>
         <h3 class="case-title">들꽃의 향기와 생명력이 피어오르는 순간을 담았습니다.</h3>
         <p class="case-desc">차를 마시는 평온한 시간에 향긋한 에너지를 더하기 위해, 깊이 있는 숲의 초록을 주조색으로 기획하였고, 그 위로 리듬감 있게 배치된 핑크와 화이트의 꽃송이들은 차가 우러나며 피어나는 향기와 생동감을 시각적으로 전달합니다.</p>
-        <p class="cap"><b>Wildflowers (2026)</b> Digital Illustration (Impasto Oil Texture), Adobe Fresco</p>
+        <p class="cap"><b>Wildflowers (2026)</b> 적용 원화 · Digital Illustration (Impasto Oil Texture) · Adobe Fresco</p>
       </div>
     </div>
 
     <div class="case flip">
       <div class="case-img">
         <figure class="case-frame" data-lightbox data-title="Dancing Forest — Paterson (Concept Work)" data-group="Concept Work" data-colors="#739489,#91b1a8,#72472b,#dac6b4,#f3fbfd" tabindex="0" role="button" aria-label="Dancing Forest 패키지 목업 크게 보기">
-          <Image src={img('cw-bath.jpg')} alt="욕조 그림 라벨을 붙인 배스솔트와 바디오일 병, 상자 목업" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
+          <Image src={img('cw-bath.jpg')} alt="Dancing Forest 콘셉트 작업: 배스솔트·바디오일 병과 상자에 욕조 일러스트 라벨을 적용한 목업" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
         </figure>
         <figure class="case-frame case-art" data-lightbox data-title="Cozy Winter Read (2026)" data-group="Concept Work" data-colors="#739489,#91b1a8,#72472b,#dac6b4,#f3fbfd" tabindex="0" role="button" aria-label="Cozy Winter Read 원화 크게 보기">
-          <Image src={img('cw-bath-art.jpg')} alt="설경이 보이는 창가 욕조에서 책 읽는 여성 원화" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
+          <Image src={img('cw-bath-art.jpg')} alt="Cozy Winter Read 원화: 설경이 보이는 창가 욕조에서 책 읽는 여성 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" />
         </figure>
       </div>
       <div class="case-body">
@@ -389,22 +392,24 @@ const jsonLd = {
           <i style="--c:#739489;--w:4"></i><i style="--c:#91b1a8;--w:4"></i><i style="--c:#72472b;--w:2"></i><i style="--c:#dac6b4;--w:3"></i><i style="--c:#f3fbfd;--w:2"></i>
         </div>
         <dl class="case-meta">
-          <div><dt>Project Title</dt><dd>Dancing Forest</dd></div>
-          <div><dt>Client</dt><dd>Paterson <span class="badge">Concept Work</span></dd></div>
+          <div><dt>Project</dt><dd>Dancing Forest</dd></div>
+          <div><dt>Brand</dt><dd>Paterson <span class="badge">Concept Work</span></dd></div>
+          <div><dt>Role</dt><dd>Illustration &amp; Package Design</dd></div>
         </dl>
         <h3 class="case-title">숲 속의 맑은 공기와 평온한 휴식의 시간을 담았습니다.</h3>
         <p class="case-desc">깊은 숲 속의 진한 풀 내음이 느껴지면서도 겨울의 정취가 느껴지는 포레스트 그린과 민트를 주조색으로, 심신에 안정을 전해주는 우디한 향이 전해지도록 브라운과 따뜻한 베이지를 함께 배색하였습니다.</p>
-        <p class="cap"><b>Cozy Winter Read (2026)</b></p>
+        <p class="cap"><b>Cozy Winter Read (2026)</b> 적용 원화</p>
       </div>
     </div>
 
     <div class="case-mini">
       <figure class="case-frame" data-lightbox data-title="Lilac Breeze (Concept Work)" data-group="Concept Work" data-colors="#7e6790,#b6a2c4,#60784e,#dce0d2,#f5f2f7" tabindex="0" role="button" aria-label="Lilac Breeze 향수 패키지 목업 크게 보기">
-        <Image src={img('work-lilac.jpg')} alt="라일락 사이 향수 상자와 병 목업" widths={[400, 800]} sizes="(max-width: 760px) 92vw, 360px" />
+        <Image src={img('work-lilac.jpg')} alt="Lilac Breeze 콘셉트 작업: 라일락 사이 향수 상자와 병에 일러스트를 적용한 목업" widths={[400, 800]} sizes="(max-width: 760px) 92vw, 360px" />
       </figure>
       <div class="case-mini-body">
         <dl class="case-meta">
-          <div><dt>Project Title</dt><dd>Lilac Breeze <span class="badge">Concept Work</span></dd></div>
+          <div><dt>Project</dt><dd>Lilac Breeze <span class="badge">Concept Work</span></dd></div>
+          <div><dt>Role</dt><dd>Illustration &amp; Package Design</dd></div>
         </dl>
         <p class="case-desc">향수 단상자와 보틀 라벨에 시즌 일러스트를 적용해 본 가상 브랜드 예시예요.</p>
       </div>
@@ -417,15 +422,15 @@ const jsonLd = {
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker" style="--k:var(--navy)">DRAWING CLASS</p>
-      <h2 class="sec-title">기업·기관 단체 그림 원데이클래스</h2>
+      <h2 class="sec-title">기업·기관 출장 단체 그림 원데이클래스</h2>
     </div>
 
     <div class="sheet">
       <span class="tape l t-yellow" aria-hidden="true"></span>
       <span class="tape r t-blue" aria-hidden="true"></span>
 
-      <h3 class="sheet-title">그림을 처음 그려 보는 분도 참여할 수 있을까요?</h3>
-      <p class="lead sheet-lead">네, 누구나 부담 없이 그림 한 장을 완성하는 수업이에요. 화면 전체를 한 번에 그리는 대신 작은 요소부터 차근차근 채워 나가고, 어려운 기법 대신 '내 컵은 어떻게 생겼지?' 같은 가벼운 질문에서 시작해요.</p>
+      <h3 class="sheet-title">초보자도 한 장을 완성하는 종이 드로잉 수업</h3>
+      <p class="lead sheet-lead">그림을 처음 그려 보는 분도 부담 없이 참여할 수 있어요. 화면 전체를 한 번에 그리는 대신 작은 요소부터 차근차근 채워 나가고, 어려운 기법 대신 '내 컵은 어떻게 생겼지?' 같은 가벼운 질문에서 시작해요.</p>
 
       <dl class="spec">
         <div><dt>수업 형태</dt><dd>종이 그림 원데이클래스</dd></div>
@@ -440,6 +445,7 @@ const jsonLd = {
         <li><b>현장 출강</b>확정된 일정에 맞춰 회의실이나 강의실로 패프가 직접 찾아가요.</li>
       </ol>
 
+      <h3 class="faq-title">자주 묻는 질문</h3>
       <div class="faq">
         {faqs.map((f) => (
           <details>
@@ -463,7 +469,7 @@ const jsonLd = {
     <div class="sec-head">
       <p class="kicker" style="--k:var(--forest)">BLOG</p>
       <h2 class="sec-title">작업 기록과 블로그</h2>
-      <p class="lead">그림 작업 과정과 컬러 이야기를 꾸준히 기록해요.</p>
+      <p class="lead">작업 과정과 컬러 팔레트, 패키지 적용 예시를 꾸준히 기록해요.</p>
     </div>
 
     <div class="posts">
@@ -517,7 +523,7 @@ const jsonLd = {
     <figure class="pola contact-pola" data-lightbox data-title="Cozy Winter Attic (2025)" data-group="Winter Mood" data-colors="#162b4e,#a41c19,#907664,#c6b2a5,#e6d9d1" tabindex="0" role="button" aria-label="Cozy Winter Attic (2025) 작품 크게 보기">
       <span class="x-tape" aria-hidden="true"></span>
       <div class="pola-img">
-        <Image src={img('w-attic.jpg')} alt="다락방의 커플과 잠든 강아지 일러스트" widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 440px" />
+        <Image src={img('w-attic.jpg')} alt={altOf['w-attic.jpg']} widths={[400, 800, 1200]} sizes="(max-width: 760px) 92vw, 440px" />
       </div>
       <figcaption><span class="work-name">Cozy Winter Attic (2025)</span></figcaption>
     </figure>
@@ -535,6 +541,7 @@ const jsonLd = {
             <li>희망 일정 및 예산 범위</li>
             <li>참고 이미지 또는 브랜드 자료</li>
             <li>사용 기간 및 범위</li>
+            <li>필요한 파일 형식 (인쇄용, 웹용 등)</li>
           </ul>
           <a class="btn btn-main" href="mailto:paterson_project@naver.com?subject=%5B%EC%9E%91%EC%97%85%C2%B7%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D">협업 문의 메일 쓰기</a>
         </div>
